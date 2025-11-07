@@ -2,7 +2,7 @@
 // CONFIGURATION
 // ========================================
 
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = 'https://musij-backend-production.up.railway.app/api';
 
 // ========================================
 // DATA untuk Premium Plans
