@@ -1,0 +1,1026 @@
+/* Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #2196F3;
+    --primary-dark-blue: #1976D2;
+    --primary-light-blue: #42A5F5;
+    --bg-white: #FFFFFF;
+    --bg-light-gray: #F5F5F5;
+    --bg-gray: #E0E0E0;
+    --text-dark: #212121;
+    --text-gray: #757575;
+    --text-light-gray: #9E9E9E;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--bg-white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--bg-gray);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.logo svg {
+    color: var(--primary-blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--text-gray);
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: var(--text-dark);
+    background: var(--bg-light-gray);
+}
+
+.nav-link.active {
+    background: var(--primary-blue);
+    color: var(--bg-white);
+}
+
+/* Main Content */
+.main-content {
+    min-height: calc(100vh - 200px);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TAB 1: PREMIUM PAGE ===== */
+.premium-hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, var(--primary-blue) 0%, var(--bg-white) 100%);
+}
+
+.premium-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--bg-white);
+}
+
+.premium-hero p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    color: var(--bg-white);
+}
+
+.premium-plans {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.plan-card {
+    background: var(--bg-white);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 2px solid var(--bg-gray);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+}
+
+.plan-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 40px rgba(33, 150, 243, 0.3);
+    border-color: var(--primary-blue);
+}
+
+.plan-card.featured {
+    border-color: var(--primary-blue);
+    background: linear-gradient(135deg, #2196F3 0%, #42A5F5 100%);
+    color: var(--bg-white);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-dark);
+    color: var(--primary-blue);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.plan-badge.featured {
+    background: var(--bg-white);
+    color: var(--primary-blue);
+}
+
+.plan-card h3 {
+    font-size: 1.8rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.plan-price {
+    margin-bottom: 1.5rem;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.period {
+    font-size: 1rem;
+    color: var(--text-gray);
+}
+
+.plan-card.featured .period {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.plan-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.plan-features li {
+    padding: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.btn-plan {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary-blue);
+    color: var(--bg-white);
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.btn-plan:hover {
+    transform: scale(1.05);
+    background: var(--primary-dark-blue);
+}
+
+.btn-plan.featured {
+    background: var(--bg-white);
+    color: var(--primary-blue);
+}
+
+.btn-plan.featured:hover {
+    background: var(--bg-light-gray);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: var(--bg-white);
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 16px;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-size: 2rem;
+    color: var(--text-gray);
+    cursor: pointer;
+}
+
+.close:hover {
+    color: var(--text-dark);
+}
+
+.modal-content h2 {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.selected-plan {
+    color: var(--text-gray);
+    margin-bottom: 2rem;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.payment-method {
+    flex: 1;
+    background: var(--bg-light-gray);
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.payment-method:hover {
+    border-color: var(--primary-blue);
+}
+
+.payment-method.active {
+    border-color: var(--primary-blue);
+    background: rgba(33, 150, 243, 0.1);
+}
+
+.payment-method img {
+    display: block;
+    margin: 0 auto 0.5rem;
+    max-height: 40px;
+}
+
+.check-mark {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--primary-blue);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--bg-white);
+}
+
+.payment-method.active .check-mark {
+    display: flex;
+}
+
+.gopay-payment h3 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-blue);
+}
+
+.qr-section {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    background: var(--bg-light-gray);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.qr-code {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.qr-code img {
+    display: block;
+    width: 200px;
+    height: 200px;
+}
+
+.qr-instructions {
+    flex: 1;
+}
+
+.qr-instructions ol {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+    color: var(--text-dark);
+}
+
+.qr-instructions li {
+    margin: 0.5rem 0;
+}
+
+.payment-amount {
+    margin-top: 1.5rem;
+    text-align: center;
+    padding: 1rem;
+    background: var(--bg-white);
+    border-radius: 8px;
+    border: 2px solid var(--primary-blue);
+}
+
+.payment-amount h2 {
+    color: var(--primary-blue);
+    font-size: 2rem;
+}
+
+.btn-confirm, .btn-success {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary-blue);
+    color: var(--bg-white);
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.btn-confirm:hover, .btn-success:hover {
+    background: var(--primary-dark-blue);
+}
+
+.payment-note {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.payment-result {
+    text-align: center;
+    padding: 2rem;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 3rem;
+    color: var(--bg-white);
+}
+
+.error-icon {
+    width: 80px;
+    height: 80px;
+    background: #E74C3C;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 3rem;
+    color: var(--bg-white);
+}
+
+.transaction-details {
+    background: var(--bg-light-gray);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.transaction-details p {
+    margin: 0.5rem 0;
+    color: var(--text-dark);
+}
+
+.btn-retry, .btn-cancel {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0.5rem 0;
+}
+
+.btn-retry {
+    background: var(--primary-blue);
+    color: var(--bg-white);
+}
+
+.btn-retry:hover {
+    background: var(--primary-dark-blue);
+}
+
+.btn-cancel {
+    background: var(--bg-gray);
+    color: var(--text-dark);
+}
+
+.btn-cancel:hover {
+    background: var(--text-light-gray);
+}
+
+/* ===== TAB 2: MUSIC PLAYER ===== */
+.player-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.now-playing {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--bg-gray);
+}
+
+.album-cover-large {
+    margin-bottom: 2rem;
+}
+
+.album-cover-large img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.song-details {
+    margin-bottom: 2rem;
+}
+
+.song-details h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.song-details p {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    color: var(--primary-blue);
+    transform: scale(1.1);
+}
+
+.play-btn {
+    background: var(--primary-blue);
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-white);
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    background: var(--primary-dark-blue);
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.time-current, .time-total {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    min-width: 40px;
+}
+
+.progress-bar-player {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-gray);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.progress-fill-player {
+    height: 100%;
+    background: var(--primary-blue);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.volume-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.control-btn-small {
+    background: transparent;
+    border: none;
+    color: var(--text-gray);
+    cursor: pointer;
+}
+
+.control-btn-small:hover {
+    color: var(--primary-blue);
+}
+
+.volume-slider {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-gray);
+    border-radius: 2px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--primary-blue);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.lyrics-panel {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: 16px;
+    max-height: 700px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--bg-gray);
+}
+
+.lyrics-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--bg-gray);
+    padding-bottom: 1rem;
+}
+
+.lyrics-header h2 {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.lyrics-provider {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.lyrics-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.lyrics-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lyrics-scroll::-webkit-scrollbar-track {
+    background: var(--bg-gray);
+    border-radius: 3px;
+}
+
+.lyrics-scroll::-webkit-scrollbar-thumb {
+    background: var(--primary-blue);
+    border-radius: 3px;
+}
+
+.lyrics-line {
+    font-size: 1.3rem;
+    line-height: 2.2;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+    color: var(--text-gray);
+    opacity: 0.5;
+}
+
+.lyrics-line.active {
+    color: var(--text-dark);
+    font-weight: bold;
+    font-size: 1.5rem;
+    opacity: 1;
+    background: rgba(33, 150, 243, 0.1);
+    border-left: 4px solid var(--primary-blue);
+    padding-left: 1rem;
+}
+
+.song-playlist {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.song-playlist h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+}
+
+.playlist-songs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.playlist-item {
+    background: var(--bg-white);
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid var(--bg-gray);
+}
+
+.playlist-item:hover {
+    background: rgba(33, 150, 243, 0.1);
+    border-color: var(--primary-blue);
+}
+
+.playlist-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 4px;
+}
+
+.playlist-info {
+    flex: 1;
+}
+
+.playlist-title {
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: var(--text-dark);
+}
+
+.playlist-artist {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.playlist-duration {
+    color: var(--text-gray);
+}
+
+/* ===== TAB 3: CONCERTS ===== */
+.concerts-hero {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(180deg, #2196F3 0%, var(--bg-white) 100%);
+}
+
+.concerts-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--bg-white);
+}
+
+.concerts-hero p {
+    color: var(--bg-white);
+}
+
+.artist-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--bg-light-gray);
+}
+
+.artist-tab {
+    background: var(--bg-white);
+    border: 2px solid transparent;
+    padding: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+}
+
+.artist-tab:hover {
+    border-color: var(--primary-blue);
+}
+
+.artist-tab.active {
+    border-color: var(--primary-blue);
+    background: rgba(33, 150, 243, 0.1);
+}
+
+.artist-tab img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.artist-concert-profile {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.artist-banner {
+    height: 300px;
+    overflow: hidden;
+}
+
+.artist-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artist-info-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    background: var(--bg-white);
+    margin-top: -100px;
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.artist-profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-blue);
+}
+
+.artist-info-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.artist-info-text p {
+    color: var(--text-gray);
+    margin: 0.3rem 0;
+}
+
+.btn-follow {
+    margin-top: 1rem;
+    padding: 0.7rem 2rem;
+    background: var(--primary-blue);
+    border: none;
+    border-radius: 25px;
+    color: var(--bg-white);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-follow:hover {
+    background: var(--primary-dark-blue);
+}
+
+.concerts-section {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.section-header p {
+    color: var(--text-gray);
+}
+
+.concerts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.concert-card {
+    background: var(--bg-white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    border: 2px solid var(--bg-gray);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.concert-card:hover {
+    border-color: var(--primary-blue);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(33, 150, 243, 0.2);
+}
+
+.concert-date {
+    background: var(--primary-blue);
+    color: var(--bg-white);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    display: inline-block;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.concert-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.concert-info {
+    color: var(--text-gray);
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-ticket {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--primary-blue);
+    color: var(--bg-white);
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-ticket:hover {
+    background: var(--primary-dark-blue);
+    transform: scale(1.05);
+}
+
+.no-concerts {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-gray);
+}
+
+/* Footer */
+footer {
+    background: var(--bg-light-gray);
+    padding: 3rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid var(--bg-gray);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.footer-section h4 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.footer-section p, .footer-section ul {
+    color: var(--text-gray);
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .premium-plans {
+        grid-template-columns: 1fr;
+    }
+    
+    .player-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .qr-section {
+        flex-direction: column;
+    }
+    
+    .artist-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .concerts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-links {
+        gap: 0.5rem;
+    }
+    
+    .nav-link {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+}

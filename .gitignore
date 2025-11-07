@@ -1,0 +1,24 @@
+# Backend folder (akan di-deploy terpisah)
+backend/
+
+# Node modules (jika ada)
+node_modules/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Old files
+script-old.js
+gambaran diagram.ini
+
+# Documentation (optional - hapus jika mau di-commit)
+*.md
+!README.md

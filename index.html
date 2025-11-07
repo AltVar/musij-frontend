@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musij Premium - Nikmati Musik Tanpa Batas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="32" height="32">
+                    <path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+                <span>Musij</span>
+            </div>
+            <div class="nav-links">
+                <a href="#premium" class="nav-link active" onclick="showTab('premium')">Premium</a>
+                <a href="#player" class="nav-link" onclick="showTab('player')">Now Playing</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Tab 1: Premium Subscription Page (GoPay Payment) -->
+        <section id="premium" class="tab-content active">
+            <div class="premium-hero">
+                <h1>Nikmati 1 bulan Premium gratis</h1>
+                <p>Dengarkan musik bebas iklan, offline, dan dengan kualitas audio terbaik</p>
+            </div>
+
+            <div class="premium-plans">
+                <div class="plan-card" onclick="selectPlan('individual')">
+                    <div class="plan-badge">Paling Populer</div>
+                    <h3>Individual</h3>
+                    <div class="plan-price">
+                        <span class="price">Rp 54.990</span>
+                        <span class="period">/bulan</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Bebas iklan</li>
+                        <li>✓ Download untuk dengar offline</li>
+                        <li>✓ Putar musik sesuai urutan yang kamu mau</li>
+                        <li>✓ Kualitas audio tinggi</li>
+                        <li>✓ Dengarkan bersama secara real-time</li>
+                    </ul>
+                    <button class="btn-plan">Mulai Gratis 1 Bulan</button>
+                </div>
+
+                <div class="plan-card featured" onclick="selectPlan('family')">
+                    <div class="plan-badge featured">Best Value</div>
+                    <h3>Family</h3>
+                    <div class="plan-price">
+                        <span class="price">Rp 83.990</span>
+                        <span class="period">/bulan</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Semua fitur Individual</li>
+                        <li>✓ Hingga 6 akun Premium</li>
+                        <li>✓ Blokir musik eksplisit</li>
+                        <li>✓ Spotify Kids</li>
+                        <li>✓ Mix Keluarga</li>
+                    </ul>
+                    <button class="btn-plan featured">Mulai Gratis 1 Bulan</button>
+                </div>
+
+                <div class="plan-card" onclick="selectPlan('student')">
+                    <div class="plan-badge">Diskon 50%</div>
+                    <h3>Student</h3>
+                    <div class="plan-price">
+                        <span class="price">Rp 27.490</span>
+                        <span class="period">/bulan</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Semua fitur Individual</li>
+                        <li>✓ Harga spesial untuk mahasiswa</li>
+                        <li>✓ Verifikasi diperlukan</li>
+                    </ul>
+                    <button class="btn-plan">Mulai Gratis 1 Bulan</button>
+                </div>
+            </div>
+
+            <!-- Payment Modal (GoPay Integration) -->
+            <div id="paymentModal" class="modal">
+                <div class="modal-content payment-modal">
+                    <span class="close" onclick="closePaymentModal()">&times;</span>
+                    <h2>Pilih Metode Pembayaran</h2>
+                    <p class="selected-plan">Paket: <strong id="selectedPlanName"></strong> - <strong id="selectedPlanPrice"></strong></p>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method active" onclick="selectPaymentMethod('gopay')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg" alt="GoPay" style="height: 40px;">
+                            <span>GoPay</span>
+                            <div class="check-mark">✓</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPaymentMethod('ovo')">
+                            <img src="https://via.placeholder.com/100x40/4C3FB1/FFFFFF?text=OVO" alt="OVO">
+                            <span>OVO</span>
+                            <div class="check-mark">✓</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPaymentMethod('dana')">
+                            <img src="https://via.placeholder.com/100x40/118EEA/FFFFFF?text=DANA" alt="DANA">
+                            <span>DANA</span>
+                            <div class="check-mark">✓</div>
+                        </div>
+                    </div>
+
+                    <div class="gopay-payment" id="gopayPayment">
+                        <h3>Pembayaran dengan GoPay</h3>
+                        <div class="qr-section">
+                            <div class="qr-code">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=GOPAY-SPOTIFY-PREMIUM-54990" alt="QR Code">
+                            </div>
+                            <div class="qr-instructions">
+                                <p><strong>Cara Pembayaran:</strong></p>
+                                <ol>
+                                    <li>Buka aplikasi Gojek</li>
+                                    <li>Pilih GoPay, lalu Bayar</li>
+                                    <li>Scan QR code di samping</li>
+                                    <li>Periksa detail transaksi</li>
+                                    <li>Geser untuk bayar</li>
+                                </ol>
+                                <div class="payment-amount">
+                                    <span>Total Pembayaran:</span>
+                                    <h2 id="paymentAmount">Rp 54.990</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-confirm" onclick="processPayment()">Saya Sudah Bayar</button>
+                        <p class="payment-note">Setelah pembayaran berhasil, akun Premium Anda akan aktif dalam 1-2 menit</p>
+                    </div>
+
+                    <!-- Payment Success -->
+                    <div id="paymentSuccess" class="payment-result" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h2>Pembayaran Berhasil!</h2>
+                        <p>Selamat! Akun Spotify Premium Anda sudah aktif</p>
+                        <div class="transaction-details">
+                            <p><strong>Transaction ID:</strong> <span id="transactionId"></span></p>
+                            <p><strong>Metode:</strong> GoPay</p>
+                            <p><strong>Tanggal:</strong> <span id="transactionDate"></span></p>
+                        </div>
+                        <button class="btn-success" onclick="closePaymentModal()">Mulai Dengarkan Musik</button>
+                    </div>
+
+                    <!-- Payment Failed -->
+                    <div id="paymentFailed" class="payment-result" style="display: none;">
+                        <div class="error-icon">✕</div>
+                        <h2>Pembayaran Gagal</h2>
+                        <p id="errorMessage">Saldo GoPay tidak mencukupi</p>
+                        <button class="btn-retry" onclick="retryPayment()">Coba Lagi</button>
+                        <button class="btn-cancel" onclick="closePaymentModal()">Batal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Music Player with Lyrics -->
+        <section id="player" class="tab-content">
+            <div class="player-section">
+                <div class="now-playing">
+                    <div class="album-cover-large">
+                        <img id="albumCover" src="https://via.placeholder.com/400x400/2196F3/FFFFFF?text=Album" alt="Album Cover">
+                    </div>
+                    
+                    <div class="player-controls-section">
+                        <div class="song-details">
+                            <h1 id="songTitle">Pilih Lagu</h1>
+                            <p id="artistName">Artist Name</p>
+                        </div>
+
+                        <div class="player-controls">
+                            <button class="control-btn" onclick="previousSong()">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn play-btn" id="playBtn" onclick="togglePlay()">
+                                <svg id="playIcon" viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" onclick="nextSong()">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="progress-container">
+                            <span class="time-current" id="currentTime">0:00</span>
+                            <div class="progress-bar-player">
+                                <div class="progress-fill-player" id="progressBar"></div>
+                            </div>
+                            <span class="time-total" id="totalTime">0:00</span>
+                        </div>
+
+                        <div class="volume-controls">
+                            <button class="control-btn-small">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                                </svg>
+                            </button>
+                            <input type="range" class="volume-slider" min="0" max="100" value="80">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lyrics-panel">
+                    <div class="lyrics-header">
+                        <h2>Lirik</h2>
+                        <p class="lyrics-provider">Powered by Genius API</p>
+                    </div>
+                    <div class="lyrics-scroll" id="lyricsScroll">
+                        <div id="lyricsContent">
+                            <p class="lyrics-line">Pilih lagu untuk melihat info lirik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="song-playlist">
+                <h3>Daftar Putar</h3>
+                <div class="playlist-songs">
+                    <div class="playlist-item" onclick="selectSong(0)">
+                        <img src="https://via.placeholder.com/50x50/2196F3/FFFFFF?text=LC" alt="Album">
+                        <div class="playlist-info">
+                            <p class="playlist-title">Duka</p>
+                            <p class="playlist-artist">Last Child</p>
+                        </div>
+                        <span class="playlist-duration">4:12</span>
+                    </div>
+                    <div class="playlist-item" onclick="selectSong(1)">
+                        <img src="https://via.placeholder.com/50x50/2196F3/FFFFFF?text=T" alt="Album">
+                        <div class="playlist-info">
+                            <p class="playlist-title">Hati-Hati di Jalan</p>
+                            <p class="playlist-artist">Tulus</p>
+                        </div>
+                        <span class="playlist-duration">4:05</span>
+                    </div>
+                    <div class="playlist-item" onclick="selectSong(2)">
+                        <img src="https://via.placeholder.com/50x50/2196F3/FFFFFF?text=PT" alt="Album">
+                        <div class="playlist-info">
+                            <p class="playlist-title">Akad</p>
+                            <p class="playlist-artist">Payung Teduh</p>
+                        </div>
+                        <span class="playlist-duration">4:32</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Musij</h4>
+                    <p>Dengarkan musik favorit Anda kapan saja, di mana saja</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Integrasi API</h4>
+                    <ul>
+                        <li>✓ Stripe Payment Gateway</li>
+                        <li>✓ Spotify Web API</li>
+                        <li>✓ Genius Lyrics API</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Info</h4>
+                    <p>Tugas UTS - Teknologi Sistem Terintegrasi</p>
+                    <p>© 2025 Musij Platform Demo</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
